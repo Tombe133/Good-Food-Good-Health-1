@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, Check, Heart, Leaf, MapPin, Phone, Sprout, Truck
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import Menu from './Menu'
+import { getCurrentPage } from './routes'
 
 const vegetables = [
   { emoji: '🍅', name: 'Tomatoes', note: 'Juicy & sun-ripened', color: 'tomato' },
@@ -110,10 +111,10 @@ const pages: Record<string, ReactNode> = {
 }
 
 function App() {
-  const [page, setPage] = useState(() => window.location.hash.replace('#/', '') || 'home')
+  const [page, setPage] = useState(getCurrentPage)
 
   useEffect(() => {
-    const updatePage = () => setPage(window.location.hash.replace('#/', '') || 'home')
+    const updatePage = () => setPage(getCurrentPage())
     window.addEventListener('hashchange', updatePage)
     return () => window.removeEventListener('hashchange', updatePage)
   }, [])

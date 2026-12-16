@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Menu as MenuIcon, X, Leaf } from 'lucide-react'
+import { getCurrentPage } from './routes'
 
 const links = [
   { label: 'Home', href: '#/home', page: 'home' },
@@ -11,11 +12,11 @@ const links = [
 
 export default function Menu() {
   const [open, setOpen] = useState(false)
-  const [page, setPage] = useState(() => window.location.hash.replace('#/', '') || 'home')
+  const [page, setPage] = useState(getCurrentPage)
 
   useEffect(() => {
     const updatePage = () => {
-      setPage(window.location.hash.replace('#/', '') || 'home')
+      setPage(getCurrentPage())
       window.scrollTo(0, 0)
       setOpen(false)
     }
